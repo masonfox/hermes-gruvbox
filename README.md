@@ -39,11 +39,11 @@ Every variant rendered from its own skin colours with the same scene (prompt, to
 ## Install
 
 ```sh
-hermes plugins install masonfox/hermes-gruvbox --no-enable
+hermes plugins install masonfox/hermes-gruvbox-themes --no-enable
 hermes plugins enable gruvbox-themes
 ```
 
-The repo is `hermes-gruvbox`, but the installed plugin keeps the manifest name `gruvbox-themes` (Hermes names the plugin directory from `plugin.yaml`, not the repo), so existing installs, enable state and skin paths keep working.
+The repo is `hermes-gruvbox-themes`, but the installed plugin keeps the manifest name `gruvbox-themes` (Hermes names the plugin directory from `plugin.yaml`, not the repo), so existing installs, enable state and skin paths keep working.
 
 Installing never activates a theme. The plugin registers the Desktop themes; pick one in Hermes Desktop's theme picker.
 
@@ -132,7 +132,7 @@ notes; it is safe to re-run and never moves an existing tag. Check locally with
 
 ## Contributing and issues
 
-Bug reports and ideas: [GitHub Issues](https://github.com/masonfox/hermes-gruvbox/issues). Pull requests are welcome; edit `palettes.json`, run `python3 scripts/generate.py`, and bump `meta.version` (CI enforces it). See [Development](#development) and [Releasing](#releasing).
+Bug reports and ideas: [GitHub Issues](https://github.com/masonfox/hermes-gruvbox-themes/issues). Pull requests are welcome; edit `palettes.json`, run `python3 scripts/generate.py`, and bump `meta.version` (CI enforces it). See [Development](#development) and [Releasing](#releasing).
 
 ## Attribution
 

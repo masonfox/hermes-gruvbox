@@ -8,6 +8,6 @@ api_version: 1
 description: "14 Gruvbox themes for Hermes Desktop plus matching CLI/TUI skins."
 author: Mason Fox
 license: MIT
-homepage: https://github.com/masonfox/hermes-gruvbox
+homepage: https://github.com/masonfox/hermes-gruvbox-themes
 tags: [desktop, themes, appearance, skins]
 requires_hermes: ">=0.21.3"
