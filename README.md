@@ -1,6 +1,8 @@
 # Gruvbox Themes for Hermes
 
-14 [Gruvbox](https://github.com/morhetz/gruvbox) palettes for [Hermes](https://hermes-agent.nousresearch.com), as **Desktop themes** and matching **CLI/TUI skins**. System fonts only.
+14 [Gruvbox](https://github.com/morhetz/gruvbox) palettes for [Hermes](https://hermes-agent.nousresearch.com), as **Desktop themes** and matching **CLI/TUI skins**. Warm, low-glare colours in dark and light, with hard/medium/soft contrast, and a generator that guarantees readable primary/accent text (WCAG AA). System fonts only; no network access, tools, hooks or background work.
+
+**Requires Hermes `>=0.21.3`** (from `plugin.yaml`). MIT licensed.
 
 | Family | Variants |
 |---|---|
@@ -10,14 +12,38 @@
 
 Skins are named `gruvbox-<variant>` (e.g. `gruvbox-dark-medium`, `gruvbox-material-light-soft`); Desktop themes are `gb-<variant>` and are labelled "Gruvbox ..." in the picker.
 
+## Previews
+
+Every variant rendered from its own skin colours with the same scene (prompt, tool calls, code block, diff, status bar). These are colour-accurate mock-ups produced by [`scripts/render_gallery.py`](scripts/render_gallery.py), not captures of the live Hermes TUI or Desktop. Click an image for full size.
+
+### Gruvbox
+
+| | Hard | Medium | Soft |
+|---|:-:|:-:|:-:|
+| **Dark** | [<img src="images/gruvbox-dark-hard.png" width="300" alt="gruvbox-dark-hard">](images/gruvbox-dark-hard.png)<br>`gruvbox-dark-hard` | [<img src="images/gruvbox-dark-medium.png" width="300" alt="gruvbox-dark-medium">](images/gruvbox-dark-medium.png)<br>`gruvbox-dark-medium` | [<img src="images/gruvbox-dark-soft.png" width="300" alt="gruvbox-dark-soft">](images/gruvbox-dark-soft.png)<br>`gruvbox-dark-soft` |
+| **Light** | [<img src="images/gruvbox-light-hard.png" width="300" alt="gruvbox-light-hard">](images/gruvbox-light-hard.png)<br>`gruvbox-light-hard` | [<img src="images/gruvbox-light-medium.png" width="300" alt="gruvbox-light-medium">](images/gruvbox-light-medium.png)<br>`gruvbox-light-medium` | [<img src="images/gruvbox-light-soft.png" width="300" alt="gruvbox-light-soft">](images/gruvbox-light-soft.png)<br>`gruvbox-light-soft` |
+
+### Gruvbox Material
+
+| | Hard | Medium | Soft |
+|---|:-:|:-:|:-:|
+| **Dark** | [<img src="images/gruvbox-material-dark-hard.png" width="300" alt="gruvbox-material-dark-hard">](images/gruvbox-material-dark-hard.png)<br>`gruvbox-material-dark-hard` | [<img src="images/gruvbox-material-dark-medium.png" width="300" alt="gruvbox-material-dark-medium">](images/gruvbox-material-dark-medium.png)<br>`gruvbox-material-dark-medium` | [<img src="images/gruvbox-material-dark-soft.png" width="300" alt="gruvbox-material-dark-soft">](images/gruvbox-material-dark-soft.png)<br>`gruvbox-material-dark-soft` |
+| **Light** | [<img src="images/gruvbox-material-light-hard.png" width="300" alt="gruvbox-material-light-hard">](images/gruvbox-material-light-hard.png)<br>`gruvbox-material-light-hard` | [<img src="images/gruvbox-material-light-medium.png" width="300" alt="gruvbox-material-light-medium">](images/gruvbox-material-light-medium.png)<br>`gruvbox-material-light-medium` | [<img src="images/gruvbox-material-light-soft.png" width="300" alt="gruvbox-material-light-soft">](images/gruvbox-material-light-soft.png)<br>`gruvbox-material-light-soft` |
+
+### Neutral
+
+| Dark | Light |
+|:-:|:-:|
+| [<img src="images/gruvbox-neutral-dark.png" width="440" alt="gruvbox-neutral-dark">](images/gruvbox-neutral-dark.png)<br>`gruvbox-neutral-dark` | [<img src="images/gruvbox-neutral-light.png" width="440" alt="gruvbox-neutral-light">](images/gruvbox-neutral-light.png)<br>`gruvbox-neutral-light` |
+
 ## Install
 
 ```sh
-hermes plugins install masonfox/hermes-gruvbox --no-enable
+hermes plugins install masonfox/hermes-gruvbox-themes --no-enable
 hermes plugins enable gruvbox-themes
 ```
 
-The repo is `hermes-gruvbox`, but the installed plugin keeps the manifest name `gruvbox-themes` (Hermes names the plugin directory from `plugin.yaml`, not the repo), so existing installs, enable state and skin paths keep working.
+The repo is `hermes-gruvbox-themes`, but the installed plugin keeps the manifest name `gruvbox-themes` (Hermes names the plugin directory from `plugin.yaml`, not the repo), so existing installs, enable state and skin paths keep working.
 
 Installing never activates a theme. The plugin registers the Desktop themes; pick one in Hermes Desktop's theme picker.
 
@@ -36,6 +62,21 @@ When a `gruvbox-*` skin is active, Desktop follows to the matching full `gb-*` t
 ### Per profile
 
 Hermes profiles have their own home directory. For a profile, install/enable with that profile active (`hermes -p <profile> plugins install ...`) and copy the skins into **that profile's** `skins/` directory (`~/.hermes/profiles/<profile>/skins/`).
+
+## Compatibility
+
+- Hermes `>=0.21.3` (`requires_hermes` in `plugin.yaml`); manifest `manifest_version: 2`, `api_version: 1`.
+- Desktop themes need Hermes Desktop; the skins work in the CLI/TUI.
+
+## Configuration and customization
+
+- Nothing is activated on install. Pick a Desktop theme in the picker, or `hermes skin use <name>` for CLI/TUI.
+- Skins are plain YAML in `skins/`; once copied to your `skins/` directory you can edit your copy freely.
+- To change a palette for everyone, edit `palettes.json` and regenerate (see [Development](#development)); do not hand-edit generated files.
+
+## Palette reference
+
+Each variant defines surfaces (`base`, `raised`, `overlay`, `border`, `strong`), `text`, `muted`, `gray`, and an accent set, all in `palettes.json`. Exact hex values per variant are in `palettes.json` and `skins/<variant>.yaml`; background, primary and per-accent contrast are tabulated below. Upstream palette values are not altered.
 
 ## Contrast (WCAG)
 
@@ -69,6 +110,7 @@ python3 scripts/generate.py          # regenerate
 python3 scripts/generate.py --check  # CI: fail if outputs drift
 node --check desktop/plugin.js
 hermes plugins validate .
+python3 scripts/render_gallery.py    # re-render images/ (needs Chrome)
 ```
 
 The design lives in `openspec/changes/add-gruvbox-themes/`.
@@ -87,6 +129,10 @@ than `main` and than every existing `vX.Y.Z` tag. On push to `main`, the `releas
 workflow creates an annotated tag `vX.Y.Z` and a GitHub Release with generated
 notes; it is safe to re-run and never moves an existing tag. Check locally with
 `python3 scripts/check_version_bump.py origin/main`.
+
+## Contributing and issues
+
+Bug reports and ideas: [GitHub Issues](https://github.com/masonfox/hermes-gruvbox-themes/issues). Pull requests are welcome; edit `palettes.json`, run `python3 scripts/generate.py`, and bump `meta.version` (CI enforces it). See [Development](#development) and [Releasing](#releasing).
 
 ## Attribution
 
